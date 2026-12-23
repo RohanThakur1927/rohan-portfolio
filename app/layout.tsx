@@ -4,12 +4,12 @@ import "./globals.css";
 import NeonParticles from "./components/NeonParticles";
 
 export const metadata: Metadata = {
-  title: "Rohan Thakur | Data Engineer & Automation Developer",
+  title: "Rohan Thakur | Data Analyst & Technology Enthusiast",
   description:
-    "Data Engineer & Automation Developer specializing in enterprise automation, workflow optimization, backend development and scalable applications.",
+    "Data Analyst & Automation Developer specializing in enterprise automation, workflow optimization, backend development and scalable applications.",
   keywords: [
     "Rohan Thakur",
-    "Data Engineer",
+    "Data Analyst",
     "Automation Developer",
     "Python Developer",
     "React Developer",

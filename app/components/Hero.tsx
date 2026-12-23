@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -49,8 +48,6 @@ export default function Hero() {
     };
 
     video.addEventListener("ended", holdFinalFrame);
-
-    // Start playback immediately instead of waiting for loadeddata.
     startVideo();
 
     return () => {
@@ -68,11 +65,11 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-black pt-20"
+      className="relative hidden min-h-screen items-center overflow-hidden bg-black pt-20 text-white lg:flex"
     >
       <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black via-black/90 to-transparent" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-8 lg:grid-cols-2">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-2 items-center gap-8 px-8">
         <div className="relative z-20">
           <p className="mb-6 uppercase tracking-[0.3em] text-zinc-500">
             Hyderabad, India
@@ -169,10 +166,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[68%] overflow-hidden lg:right-[-4%] lg:w-[65%]">
+        <div className="pointer-events-none absolute inset-y-0 right-[-4%] z-10 w-[65%] overflow-hidden">
           <video
             ref={videoRef}
-            className="character-walk absolute bottom-0 right-0 h-full w-full max-w-none object-contain object-bottom"
+            className="desktop-character absolute bottom-0 right-0 h-full w-full max-w-none object-contain object-bottom"
             src="/character-walk.mp4"
             autoPlay
             muted
@@ -182,9 +179,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-10 left-1/2 z-20 -translate-x-1/2 animate-bounce text-sm text-zinc-500">
+      <a
+        href="#projects"
+        className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2 animate-bounce text-sm text-zinc-500"
+      >
         Scroll ↓
-      </div>
+      </a>
 
       <style jsx>{`
         @keyframes letterReveal {
@@ -193,6 +193,7 @@ export default function Hero() {
             transform: translateY(14px);
             filter: blur(4px);
           }
+
           to {
             opacity: 1;
             transform: translateY(0);
@@ -200,7 +201,7 @@ export default function Hero() {
           }
         }
 
-        .character-walk {
+        .desktop-character {
           transform: translateY(${CHARACTER_OFFSET_Y}) scale(${CHARACTER_SCALE});
           transform-origin: bottom center;
           animation: characterEnter 2.5s ease-out both;
@@ -210,13 +211,14 @@ export default function Hero() {
           from {
             transform: translateY(${CHARACTER_OFFSET_Y}) scale(${CHARACTER_SCALE});
           }
+
           to {
             transform: translate(${CHARACTER_OFFSET_X}, ${CHARACTER_OFFSET_Y}) scale(${CHARACTER_SCALE});
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .character-walk {
+          .desktop-character {
             animation: none;
             transform: translate(${CHARACTER_OFFSET_X}, ${CHARACTER_OFFSET_Y}) scale(${CHARACTER_SCALE});
           }
@@ -225,4 +227,3 @@ export default function Hero() {
     </section>
   );
 }
-

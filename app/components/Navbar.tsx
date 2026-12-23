@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,155 +8,113 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
+    const sections = document.querySelectorAll(
+      ".desktop-portfolio [data-nav-section]"
+    );
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActive(entry.target.id);
+            setActive(
+              (entry.target as HTMLElement).dataset.navSection || "home"
+            );
           }
         });
       },
       {
-        threshold: 0.4,
+        threshold: 0,
+        rootMargin: "-20% 0px -65% 0px",
       }
     );
 
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
+    sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, []);
 
   const linkClass = (section: string) =>
     active === section
-      ? "text-white relative after:absolute after:left-0 after:-bottom-2 after:w-full after:h-px after:bg-white"
-      : "text-zinc-400 hover:text-white transition";
+      ? "relative text-white after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-white"
+      : "text-zinc-400 transition hover:text-white";
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const scrollToSection = (section: string) => {
+    const target = document.querySelector(
+      `.desktop-portfolio [data-nav-section="${section}"]`
+    );
+
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+
+    closeMenu();
+  };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-zinc-900">
-      <div className="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent lg:border-zinc-900 lg:bg-black/40 lg:backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8 lg:py-5">
 
-        {/* Logo */}
-        <a
-          href="#home"
-          className="text-2xl font-bold tracking-wide"
+        <button
+          type="button"
+          onClick={() => scrollToSection("home")}
+          className="hidden text-2xl font-bold tracking-wide text-white lg:block"
         >
           ROHAN THAKUR
-        </a>
-
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8 text-sm">
-
-          <a href="#about" className={linkClass("about")}>
-            About
-          </a>
-
-          <a href="#experience" className={linkClass("experience")}>
-            Experience
-          </a>
-
-          <a href="#skills" className={linkClass("skills")}>
-            Skills
-          </a>
-
-          <a href="#projects" className={linkClass("projects")}>
-            Projects
-          </a>
-
-          <a
-            href="#certifications"
-            className={linkClass("certifications")}
-          >
-            Certifications
-          </a>
-
-          <a href="#contact" className={linkClass("contact")}>
-            Contact
-          </a>
-
-          <a
-            href="/Thakur_Rohan_Singh_resume.pdf"
-            className="
-              px-5
-              py-2
-              rounded-full
-              border
-              border-zinc-700
-              hover:border-white
-              transition
-            "
-          >
-            Resume
-          </a>
-
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden text-3xl"
-        >
-          ☰
         </button>
 
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div
-          className="
-            lg:hidden
-            px-8
-            pb-6
-            flex
-            flex-col
-            gap-5
-            bg-black/95
-            border-t
-            border-zinc-900
-          "
-        >
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-
-          <a href="#experience" onClick={() => setMenuOpen(false)}>
-            Experience
-          </a>
-
-          <a href="#skills" onClick={() => setMenuOpen(false)}>
-            Skills
-          </a>
-
-          <a href="#projects" onClick={() => setMenuOpen(false)}>
-            Projects
-          </a>
-
-          <a href="#certifications" onClick={() => setMenuOpen(false)}>
-            Certifications
-          </a>
-
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </a>
+        <div className="hidden items-center gap-8 text-sm lg:flex">
+          <button type="button" onClick={() => scrollToSection("about")} className={linkClass("about")}>About</button>
+          <button type="button" onClick={() => scrollToSection("experience")} className={linkClass("experience")}>Experience</button>
+          <button type="button" onClick={() => scrollToSection("skills")} className={linkClass("skills")}>Skills</button>
+          <button type="button" onClick={() => scrollToSection("projects")} className={linkClass("projects")}>Projects</button>
+          <button type="button" onClick={() => scrollToSection("certifications")} className={linkClass("certifications")}>Certifications</button>
+          <button type="button" onClick={() => scrollToSection("contact")} className={linkClass("contact")}>Contact</button>
 
           <a
-            href="/Thakur_Rohan_Singh_resume.pdf"
-            onClick={() => setMenuOpen(false)}
-            className="
-              w-fit
-              px-5
-              py-2
-              rounded-full
-              border
-              border-zinc-700
-            "
+            href="/Rohan_Thakur_Resume___.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white transition hover:text-zinc-400"
           >
-            Resume
+            View Resume
           </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="ml-auto flex h-11 w-11 items-center justify-center text-4xl text-white drop-shadow-lg lg:hidden"
+        >
+          {menuOpen ? "×" : "☰"}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div className="border-t border-zinc-800 bg-black/95 px-7 pb-7 pt-5 lg:hidden">
+          <div className="flex flex-col gap-6 text-base text-white">
+            <button type="button" className="text-left" onClick={() => scrollToSection("about")}>About</button>
+            <button type="button" className="text-left" onClick={() => scrollToSection("experience")}>Experience</button>
+            <button type="button" className="text-left" onClick={() => scrollToSection("skills")}>Skills</button>
+            <button type="button" className="text-left" onClick={() => scrollToSection("projects")}>Projects</button>
+            <button type="button" className="text-left" onClick={() => scrollToSection("certifications")}>Certifications</button>
+            <button type="button" className="text-left" onClick={() => scrollToSection("contact")}>Contact</button>
+
+            <a
+              href="/Rohan_Thakur_Resume___.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+            >
+              View Resume
+            </a>
+          </div>
         </div>
       )}
     </nav>

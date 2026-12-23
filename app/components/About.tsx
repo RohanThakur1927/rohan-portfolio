@@ -13,7 +13,7 @@ export default function About() {
         </p>
 
         <h2 className="text-5xl md:text-6xl font-bold leading-[0.95] mb-16">
-          Data Analyst &
+          Data & Operations Analyst
           <br />
           Technology Enthusiast
         </h2>
@@ -27,8 +27,8 @@ export default function About() {
             </h3>
 
             <p className="text-zinc-400 text-lg leading-9">
-              Skilled in SQL, Python, Excel, Power BI, data 
-cleaning, data transformation, KPI tracking, and dashboard development. Experienced in translating 
+              Skilled in SQL, Python, Excel, Power BI, Ediscovery, FTP, ETL concepts Relativity, Ironclad, Ticket and Case Handling,  data 
+cleaning, data transformation, Pre-Production, KPI tracking, and dashboard development. Experienced in translating 
 operational data into actionable insights, improving reporting accuracy, and supporting data-driven 
 business decisions.
             </p>
@@ -36,11 +36,11 @@ business decisions.
             <div className="flex flex-wrap gap-3 mt-10">
 
               <span className="px-5 py-2 border border-zinc-700 rounded-full">
-                Data Analysis
+                Data & Operations Analysis
               </span>
 
               <span className="px-5 py-2 border border-zinc-700 rounded-full">
-                Automation
+                 WorkflowAutomation
               </span>
 
               <span className="px-5 py-2 border border-zinc-700 rounded-full">
@@ -56,7 +56,7 @@ business decisions.
               </span>
 
               <span className="px-5 py-2 border border-zinc-700 rounded-full">
-                Oracle Cloud
+                EDiscovery 
               </span>
 
             </div>
@@ -71,10 +71,11 @@ business decisions.
 
             <p className="text-zinc-400 text-lg leading-9">
               Worked as an Associate Analyst at
-              Tech Mahindra for Parker Hannifin, focusing on
-              enterprise automation, EDI workflows, OMS
-              integrations and large-scale business process
-              optimization.
+              Tech Mahindra for Parker Hannifin, experienced in Operational data analysis, including internships, in queue-based order processing,
+ticket handling, tracker updates, data validation, quality checks and Boolean searching. Skilled at meeting turnaround
+times under tight deadlines, sending clear daily updates and shift handovers, prioritising competing deadlines and
+escalating issues early. Hands-on with Jira, Salesforce CLM, python,  IBM Sterling B2B Integrator, SQL and Advanced Excel.
+Building a career in eDiscovery migrations and currently pursuing Relativity certifications..
             </p>
 
             <div className="grid grid-cols-3 gap-6 mt-12">

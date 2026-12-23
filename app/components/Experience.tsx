@@ -33,7 +33,7 @@ export default function Experience() {
                 <div>
 
                   <h3 className="text-3xl font-bold">
-                    Associate Analyst
+                    Operations & Data Analyst
                   </h3>
 
                   <p className="text-zinc-400 mt-2 text-lg">
@@ -61,7 +61,9 @@ export default function Experience() {
                 EDI transactions, OMS integrations and
                 large-scale business data processing to
                 improve operational efficiency and reduce
-                manual effort.
+                manual effort.  Used Salesforce to create and track tickets and cases for US Government
+orders, from engineering handover to quality check and delivery. Designed an automated purchase order workflow as
+a project and have working knowledge of Ironclad CLM concepts. Pursuing Relativity certifications
               </p>
 
               <div className="flex flex-wrap gap-3 mt-8">
@@ -79,7 +81,7 @@ export default function Experience() {
                 </span>
 
                 <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
-                  Automation
+                  SQL
                 </span>
 
                 <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
@@ -88,6 +90,18 @@ export default function Experience() {
 
                 <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
                   IBM Sterling
+                </span>
+                <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
+                  Ironclad CLM
+                </span>
+                <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
+                  Relativity
+                </span>
+                <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
+                  Automation
+                </span>
+                <span className="px-4 py-2 rounded-full bg-zinc-800 text-sm">
+                  EDiscovery
                 </span>
 
               </div>

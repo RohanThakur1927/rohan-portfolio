@@ -6,8 +6,8 @@ export default function Certifications() {
       year: "2025",
     },
     {
-      title: "Alteryx Designer Core Certification",
-      issuer: "Alteryx",
+      title: "Salesforce CLM & CPQ: Streamlining Contract Operations",
+      issuer: "Salesforce",
       year: "2025",
     },
     {
@@ -16,8 +16,8 @@ export default function Certifications() {
       year: "2024",
     },
     {
-      title: "Alteryx Foundation Certification",
-      issuer: "Alteryx",
+      title: "Certified eDiscovery Analyst (CeDA)",
+      issuer: "Udemy",
       year: "2024",
     },
   ];

@@ -11,7 +11,7 @@ export default function Footer() {
           </h3>
 
           <p className="text-zinc-500 mt-4 max-w-md leading-7">
-            Data Analyst • Technology Enthusiast • Application Developer
+            Data Analyst • Technology Enthusiastic • Application Developer 
             <br />
             Building scalable systems & applications, Workflows.
           </p>
@@ -37,7 +37,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/roha-nthakur/"
+            href="https://www.linkedin.com/in/-rohan-thakur/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition"
@@ -46,11 +46,12 @@ export default function Footer() {
           </a>
 
           <a
-            href="/Thakur_Rohan_Singh_resume.pdf"
-            className="hover:text-white transition"
-          >
-            Resume
-          </a>
+  href="/Rohan_Thakur_Resume___.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  View Resume
+</a>
 
         </div>
 

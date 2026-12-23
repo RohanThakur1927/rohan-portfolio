@@ -27,8 +27,8 @@ export default function Skills() {
       description: "NoSQL Database & Document Storage",
     },
     {
-      title: "Oracle Cloud",
-      description: "Cloud Infrastructure & Enterprise Solutions",
+      title: "Relativity",
+      description: "Administered Relativity workspaces, user permissions, and custom review workflows to keep large-scale litigation projects on schedule",
     },
     {
       title: "IBM Sterling",
@@ -41,6 +41,10 @@ export default function Skills() {
     {
       title: "Git",
       description: "Version Control & Team Collaboration",
+    },
+    {
+      title: "Ediscovery",
+      description: "Electronic Discovery & Document Review",
     },
   ];
 

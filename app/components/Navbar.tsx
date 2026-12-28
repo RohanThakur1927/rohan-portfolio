@@ -41,8 +41,23 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   const scrollToSection = (section: string) => {
-    const target = document.querySelector(
-      `.desktop-portfolio [data-nav-section="${section}"]`
+    if (section === "home") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
+      setActive("home");
+      closeMenu();
+      return;
+    }
+
+    const targets = document.querySelectorAll(
+      `[id="${section}"]`
+    );
+
+    const target = Array.from(targets).find(
+      (element) => element.getClientRects().length > 0
     );
 
     if (target) {
@@ -50,6 +65,8 @@ export default function Navbar() {
         behavior: "smooth",
         block: "start",
       });
+
+      setActive(section);
     }
 
     closeMenu();
